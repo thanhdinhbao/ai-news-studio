@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI News Video Studio - 1-Click Edition</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="studio-container">
+    <!-- TOP NAVBAR -->
+    <header class="studio-header">
+      <div class="brand">
+        <div class="brand-logo"><i data-lucide="clapperboard"></i></div>
+        <div class="brand-info">
+          <h2>AI News Video Studio</h2>
+          <span class="badge-tag">1-Click Auto Pipeline</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="btn-fetch-rss" class="btn btn-secondary btn-sm" title="Quét tin tức mới từ các báo">
+          <i data-lucide="refresh-cw"></i> <span>Quét RSS</span>
+        </button>
+        <button id="btn-open-folder" class="btn btn-secondary btn-sm" title="Mở thư mục chứa video">
+          <i data-lucide="folder"></i> <span>Thư mục Video</span>
+        </button>
+        <button id="btn-open-settings" class="btn btn-secondary btn-sm" title="Cài đặt AI & TTS">
+          <i data-lucide="settings"></i> <span>Cài đặt</span>
+        </button>
+        <div class="theme-toggle" id="btn-theme-toggle" title="Đổi theme sáng/tối">
+          <i data-lucide="sun"></i>
+        </div>
+      </div>
+    </header>
+
+    <!-- 1-SCREEN MAIN WORKSPACE -->
+    <main class="studio-workspace">
+      <!-- CỘT TRÁI: ĐẦU VÀO & THIẾT LẬP NHANH -->
+      <section class="panel-left">
+        <!-- CHỌN NGUỒN TIN -->
+        <div class="card mb-3">
+          <div class="card-header flex-between">
+            <div class="tab-switch">
+              <button class="tab-btn active" id="tab-btn-url" onclick="switchSourceTab('url')">
+                <i data-lucide="link"></i> Dán Link Bài Báo
+              </button>
+              <button class="tab-btn" id="tab-btn-hot" onclick="switchSourceTab('hot')">
+                <i data-lucide="flame"></i> Tin Hot Hôm Nay (<span id="hot-count">0</span>)
+              </button>
+            </div>
+          </div>
+          <div class="card-body">
+            <!-- TAB DÁN LINK -->
+            <div id="source-tab-url" class="source-content active">
+              <textarea id="input-article-url" class="textarea-control" rows="3" placeholder="Dán link bài báo (VnExpress, Dân Trí, Tuổi Trẻ, Thanh Niên...):&#10;https://vnexpress.net/..."></textarea>
+            </div>
+
+            <!-- TAB TIN HOT -->
+            <div id="source-tab-hot" class="source-content">
+              <div id="hot-news-mini-list" class="mini-news-scroll">
+                <p class="empty-text">Đang tải tin hot...</p>
+              </div>
+            </div>
+
+            <!-- TÙY CHỌN NHANH -->
+            <div class="quick-options-grid mt-3">
+              <div class="option-item">
+                <label class="form-label font-xs">Thời lượng:</label>
+                <select id="select-duration" class="select-control select-sm">
+                  <option value="30s">30 giây (Tin nhanh)</option>
+                  <option value="60s" selected>60 giây (Tiêu chuẩn)</option>
+                  <option value="90s">90 giây (Chuyên sâu)</option>
+                </select>
+              </div>
+
+              <div class="option-item">
+                <label class="form-label font-xs">Phong cách:</label>
+                <select id="select-style" class="select-control select-sm">
+                  <option value="Tin tức truyền hình" selected>Truyền hình</option>
+                  <option value="Chính luận">Chính luận</option>
+                  <option value="Trẻ trung">TikTok / Trẻ trung</option>
+                  <option value="Công nghệ">Công nghệ</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- NÚT 1-CLICK TẠO VIDEO TO RÕ -->
+            <button id="btn-1click-action" class="btn btn-primary btn-xl w-full mt-3">
+              <i data-lucide="zap"></i> 1-CLICK TẠO VIDEO NGAY
+            </button>
+          </div>
+        </div>
+
+        <!-- DANH SÁCH VIDEO GẦN ĐÂY -->
+        <div class="card flex-grow-card">
+          <div class="card-header flex-between">
+            <h3><i data-lucide="film"></i> Thư viện video đã tạo</h3>
+            <button id="btn-refresh-vids" class="btn btn-secondary btn-xs"><i data-lucide="rotate-cw"></i></button>
+          </div>
+          <div class="card-body p-0 scrollable-card-body">
+            <div id="recent-videos-mini" class="recent-videos-table-wrap">
+              <!-- Injected via JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CỘT PHẢI: XEM VIDEO PREVIEW & TIẾN TRÌNH TRỰC TIẾP -->
+      <section class="panel-right">
+        <!-- VIDEO PREVIEW (9:16) -->
+        <div class="card player-card">
+          <div class="card-header flex-between">
+            <h3><i data-lucide="tv"></i> Video Preview (9:16)</h3>
+            <span id="player-status-tag" class="badge">Chờ video</span>
+          </div>
+          <div class="card-body player-viewport-body">
+            <div class="video-9-16-container">
+              <video id="studio-video-player" controls preload="metadata"></video>
+            </div>
+          </div>
+        </div>
+
+        <!-- TIẾN ĐỘ VÀ LOGS THỜI GIAN THỰC -->
+        <div class="card progress-log-card">
+          <div class="card-header flex-between">
+            <h3><i data-lucide="activity"></i> Tiến độ sản xuất 1-Click</h3>
+            <span id="batch-percent-badge" class="badge">0%</span>
+          </div>
+          <div class="card-body">
+            <!-- Progress Bar -->
+            <div class="progress-bar-wrap mb-2">
+              <div id="batch-overall-progress" class="progress-bar-fill" style="width: 0%"></div>
+            </div>
+            <div class="progress-info-row mb-2">
+              <span id="batch-step-text" class="text-accent font-bold">Sẵn sàng thực thi</span>
+              <span id="batch-desc-text" class="text-muted font-xs">Chọn bài và bấm nút để bắt đầu</span>
+            </div>
+
+            <!-- Terminal Realtime Logs -->
+            <div id="terminal-log-console" class="terminal-box-compact">
+              <!-- Realtime streamed logs -->
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL CÀI ĐẶT (SETTINGS POPUP) -->
+  <div id="modal-settings" class="modal">
+    <div class="modal-content modal-md">
+      <div class="modal-header">
+        <h3><i data-lucide="settings"></i> Cài đặt AI & Giọng đọc TTS</h3>
+        <button class="modal-close" onclick="closeModal('modal-settings')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group mb-3">
+          <label class="form-label">Chọn AI Provider:</label>
+          <select id="setting-ai-provider" class="select-control">
+            <option value="google_genai" selected>Google Gemini API (Chính thức - Khuyên dùng)</option>
+            <option value="gemini_webapi">Gemini WebAPI (Cookie trình duyệt)</option>
+          </select>
+        </div>
+
+        <div id="setting-block-genai" class="form-group mb-3">
+          <label class="form-label">Google Gemini API Key:</label>
+          <input type="password" id="setting-gemini-key" class="input-control" placeholder="AIzaSy...">
+          <small class="text-muted">Lấy miễn phí tại aistudio.google.com (không bao giờ lỗi phiên).</small>
+        </div>
+
+        <div id="setting-block-webapi" class="form-group mb-3" style="display:none;">
+          <label class="form-label">Cookie Request Header (gemini.google.com):</label>
+          <textarea id="setting-cookie-raw" class="textarea-control" rows="2" placeholder="F12 -> Network -> Copy giá trị header 'cookie:'"></textarea>
+          <input type="hidden" id="setting-psid">
+          <input type="hidden" id="setting-psidts">
+        </div>
+
+        <div class="form-group mb-3">
+          <label class="form-label">TTS Engine:</label>
+          <select id="setting-tts-engine" class="select-control">
+            <option value="edge_tts" selected>Microsoft Edge TTS (Hoài My / Nam Minh - Nhanh & Mượt)</option>
+            <option value="vieneu">VieNeu-TTS v3 (Local AI Engine)</option>
+          </select>
+        </div>
+
+        <div class="flex-between">
+          <button id="btn-test-ai" class="btn btn-secondary btn-sm">Kiểm tra kết nối AI</button>
+          <span id="ai-test-status" class="font-xs"></span>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal('modal-settings')">Đóng</button>
+        <button id="btn-save-settings" class="btn btn-primary">Lưu Cài Đặt</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- JS SCRIPTS -->
+  <script src="js/bridge.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

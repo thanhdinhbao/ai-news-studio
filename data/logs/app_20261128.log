@@ -1,0 +1,570 @@
+[2026-11-28 15:22:34] [INFO] [AINewsStudio.database]: Initializing database schema...
+[2026-11-28 15:22:35] [INFO] [AINewsStudio.database]: Seeding default RSS feeds...
+[2026-11-28 15:22:35] [INFO] [AINewsStudio.database]: Default RSS feeds successfully seeded.
+[2026-11-28 15:22:35] [INFO] [AINewsStudio.edge_tts]: Synthesizing 38 chars with Edge-TTS voice 'vi-VN-HoaiMyNeural'...
+[2026-11-28 15:22:41] [INFO] [AINewsStudio.tts_manager]: Synthesized new audio: test_voice_1b2716204abf.mp3 (3.60s)
+[2026-11-28 15:23:01] [INFO] [AINewsStudio.database]: Initializing database schema...
+[2026-11-28 15:23:01] [INFO] [AINewsStudio.tts_manager]: Using cached audio: test_voice_1b2716204abf.mp3 (3.60s)
+[2026-11-28 15:23:10] [INFO] [AINewsStudio.database]: Initializing database schema...
+[2026-11-28 15:23:10] [INFO] [AINewsStudio.edge_tts]: Synthesizing 45 chars with Edge-TTS voice 'vi-VN-HoaiMyNeural'...
+[2026-11-28 15:23:17] [INFO] [AINewsStudio.tts_manager]: Synthesized new audio: p_65164b_s1_b9514f5e2ff9.mp3 (3.29s)
+[2026-11-28 15:23:17] [INFO] [AINewsStudio.ffmpeg_engine]: Executing FFmpeg: C:\ProgramData\chocolatey\bin\ffmpeg.EXE -y -hide_banner -loop 1 -i D:\PROJECT-PYTHON\T11-2016\ai-news-studio\data\images\fallback_dcd7cb4c.jpg -vf zoompan=z='min(zoom+0.0006,1.15)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=98:s=1080x1920:fps=30 -t...
+[2026-11-28 15:23:18] [INFO] [AINewsStudio.edge_tts]: Synthesizing 50 chars with Edge-TTS voice 'vi-VN-HoaiMyNeural'...
+[2026-11-28 15:23:22] [INFO] [AINewsStudio.tts_manager]: Synthesized new audio: p_65164b_s2_f7732068b769.mp3 (4.01s)
+[2026-11-28 15:23:22] [INFO] [AINewsStudio.ffmpeg_engine]: Executing FFmpeg: C:\ProgramData\chocolatey\bin\ffmpeg.EXE -y -hide_banner -loop 1 -i D:\PROJECT-PYTHON\T11-2016\ai-news-studio\data\images\fallback_8fe2d31c.jpg -vf zoompan=z='if(lte(zoom,1.0),1.0,max(1.001,1.15-0.0006*on))':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':...
+[2026-11-28 15:23:23] [INFO] [AINewsStudio.ffmpeg_engine]: Executing FFmpeg: C:\ProgramData\chocolatey\bin\ffmpeg.EXE -y -hide_banner -f concat -safe 0 -i D:\PROJECT-PYTHON\T11-2016\ai-news-studio\data\videos\concat_65164b.txt -c copy D:\PROJECT-PYTHON\T11-2016\ai-news-studio\data\videos\temp_merged_65164b.mp4...
+[2026-11-28 15:23:23] [INFO] [AINewsStudio.ffmpeg_engine]: Executing FFmpeg: C:\ProgramData\chocolatey\bin\ffmpeg.EXE -y -hide_banner -f concat -safe 0 -i D:\PROJECT-PYTHON\T11-2016\ai-news-studio\data\audio\concat_temp_voice_65164b.txt -c:a aac -b:a 192k D:\PROJECT-PYTHON\T11-2016\ai-news-studio\data\audio\temp_voice_65164b....
+[2026-11-28 15:23:23] [INFO] [AINewsStudio.ffmpeg_engine]: Executing FFmpeg: C:\ProgramData\chocolatey\bin\ffmpeg.EXE -y -hide_banner -i D:\PROJECT-PYTHON\T11-2016\ai-news-studio\data\videos\temp_merged_65164b.mp4 -i D:\PROJECT-PYTHON\T11-2016\ai-news-studio\data\audio\temp_voice_65164b.aac -vf subtitles='D\:/PROJECT-PYTHON/T...
+[2026-11-28 15:26:15] [INFO] [AINewsStudio.main]: Starting AI News Video Studio...
+[2026-11-28 15:26:15] [INFO] [AINewsStudio.database]: Initializing database schema...
+[2026-11-28 15:26:15] [INFO] [AINewsStudio.main]: Launching PyWebView desktop runtime...
+[2026-11-28 15:27:15] [INFO] [AINewsStudio.task_manager]: Starting task [631e5c67-79d2-4647-9605-18b8c23e83d0]
+[2026-11-28 15:27:16] [ERROR] [AINewsStudio.task_manager]: Task [631e5c67-79d2-4647-9605-18b8c23e83d0] failed: Instance <RSSSource at 0x1b7f0d07fb0> is not bound to a Session; attribute refresh operation cannot proceed (Background on this error at: https://sqlalche.me/e/21/bhk3)
+Traceback (most recent call last):
+  File "D:\PROJECT-PYTHON\T11-2016\ai-news-studio\backend\workers\task_manager.py", line 92, in _run_task
+    result = func(task_id=task_id, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\PROJECT-PYTHON\T11-2016\ai-news-studio\backend\rss\news_collector.py", line 39, in run_news_collection
+    signals.emit("log", f"Đang thu thập RSS: {source.name} ({source.url})")
+                                              ^^^^^^^^^^^
+  File "C:\Users\thanh\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\attributes.py", line 575, in __get__
+    return self.impl.get(state, dict_)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\thanh\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\attributes.py", line 1091, in get
+    value = self._fire_loader_callables(state, key, passive)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\thanh\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\attributes.py", line 1121, in _fire_loader_callables
+    return state._load_expired(state, passive)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\thanh\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\state.py", line 833, in _load_expired
+    self.manager.expired_attribute_loader(self, toload, passive)
+  File "C:\Users\thanh\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\loading.py", line 1633, in _load_scalar_attributes
+    raise orm_exc.DetachedInstanceError(
+sqlalchemy.orm.exc.DetachedInstanceError: Instance <RSSSource at 0x1b7f0d07fb0> is not bound to a Session; attribute refresh operation cannot proceed (Background on this error at: https://sqlalche.me/e/21/bhk3)
+
+[2026-11-28 15:28:29] [INFO] [AINewsStudio.database]: Initializing database schema...
+[2026-11-28 15:28:29] [INFO] [AINewsStudio.task_manager]: Starting task [fdecabba-7c28-43f5-9a81-b7c1b89be847]
+[2026-11-28 15:28:29] [INFO] [AINewsStudio.rss_parser]: Fetching RSS feed from: https://vnexpress.net/rss/tin-moi-nhat.rss
+[2026-11-28 15:28:30] [INFO] [AINewsStudio.rss_parser]: Parsed 46 items from https://vnexpress.net/rss/tin-moi-nhat.rss
+[2026-11-28 15:28:30] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/tranh-cai-khien-trieu-tien-truc-xuat-nha-ngoai-giao-thuy-si-5149704.html
+[2026-11-28 15:28:31] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/nhieu-nguoi-chon-nham-la-sen-trong-buc-anh-nay-con-ban-5147869.html
+[2026-11-28 15:28:32] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/cai-ket-sau-khi-toi-nghi-viec-vi-bi-tong-giam-doc-ep-uong-nua-lit-ruou-5149673.html
+[2026-11-28 15:28:32] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/giai-tri/phim/thu-vien-phim/ebenezer-942
+[2026-11-28 15:28:33] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/cau-be-3-tuoi-trung-quoc-lap-ky-luc-guinness-voi-55-cu-nhao-lon-5149880.html
+[2026-11-28 15:28:34] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/hon-1-500-m3-dat-da-bit-kin-quoc-lo-len-cua-khau-la-lay-5149858.html
+[2026-11-28 15:28:34] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/toyota-mang-land-cruiser-fj-hai-xe-dien-hoa-den-vietnam-mobility-show-2026-5149851.html
+[2026-11-28 15:28:35] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/hai-thuy-dien-o-thuong-nguon-da-nang-xa-dieu-tiet-5149868.html
+[2026-11-28 15:28:36] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/chong-sap-cuoi-muon-toi-dua-het-tien-mung-cuoi-cho-bo-me-anh-5149864.html
+[2026-11-28 15:28:37] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/gan-26-trieu-dong-moi-m2-nha-xa-hoi-ven-vinh-ha-long-5149789.html
+[2026-11-28 15:28:37] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/tre-dinh-thang-luoi-khi-nao-can-mo-5149845.html
+[2026-11-28 15:28:38] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/da-tiem-cum-va-phe-cau-vi-sao-van-can-phong-rsv-5149756.html
+[2026-11-28 15:28:39] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/hai-nhom-nghe-ky-thuat-mo-rong-co-hoi-nghe-nghiep-tai-my-5149549.html
+[2026-11-28 15:28:39] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/du-kien-danh-sach-23-chung-chi-duoc-mien-thi-tot-nghiep-thpt-mon-ngoai-ngu-nam-2027-chi-tiet-nhat-5149729.html
+[2026-11-28 15:28:40] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/chinh-tri-gia-dung-sau-dam-cuoi-400-000-khach-gay-xon-xao-an-do-5149685.html
+[2026-11-28 15:28:41] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/tai-xe-say-ruou-lai-oto-nhu-trong-duong-dua-dam-lat-xe-khac-5149249.html
+[2026-11-28 15:28:42] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/hai-may-bay-my-va-quet-gay-canh-khi-chuan-bi-xuat-phat-5149849.html
+[2026-11-28 15:28:42] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/trong-tai-dam-thu-mon-sau-chung-ket-cup-bolivia-5149862.html
+[2026-11-28 15:28:43] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/alonso-se-chang-co-ai-tu-ben-ngoai-den-cuu-chelsea-5149860.html
+[2026-11-28 15:28:43] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/pochettino-toi-khong-phai-hlv-de-tinh-5148919.html
+[2026-11-28 15:28:44] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/duong-day-mua-ban-than-nup-bong-hien-tang-o-ha-noi-5149760.html
+[2026-11-28 15:28:45] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/viet-lao-nhat-tri-tang-cuong-hop-tac-khoa-hoc-cong-nghe-5149830.html
+[2026-11-28 15:28:46] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/my-tap-kich-tau-hang-tim-cach-vuot-vong-phong-toa-iran-5149839.html
+[2026-11-28 15:28:46] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/con-ba-ngay-ket-thuc-vong-so-loai-tech-awards-2026-5149753.html
+[2026-11-28 15:28:47] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/dung-moi-nhu-bat-hang-tram-con-ca-5149523.html
+[2026-11-28 15:28:48] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/day-ron-lac-cho-lam-giam-nhip-tim-thai-nhi-5149843.html
+[2026-11-28 15:28:48] [INFO] [AINewsStudio.database]: Initializing database schema...
+[2026-11-28 15:28:48] [INFO] [AINewsStudio.tts_manager]: Using cached audio: test_voice_1b2716204abf.mp3 (3.60s)
+[2026-11-28 15:28:48] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/vi-sao-an-sang-dung-gio-co-the-giam-cang-thang-5149812.html
+[2026-11-28 15:28:49] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/dieu-gi-khien-mot-nguoi-mac-ung-thu-mau-5149810.html
+[2026-11-28 15:28:50] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/benh-cuong-giap-co-di-truyen-khong-5149807.html
+[2026-11-28 15:28:50] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/nut-mach-chua-phi-dai-tuyen-tien-liet-cho-cu-ong-5149803.html
+[2026-11-28 15:28:51] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/hang-nghin-runner-do-ve-ngay-dau-expo-hanoi-midnight-2026-5149784.html
+[2026-11-28 15:28:51] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/charmora-city-dua-khoang-nong-tu-nhien-vao-noi-khu-5149770.html
+[2026-11-28 15:28:52] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/kenzo-khai-truong-cua-hang-tai-lotte-mall-west-lake-5149032.html
+[2026-11-28 15:28:53] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/man-utd-gia-han-hop-dong-voi-bruno-fernandes-5148464.html
+[2026-11-28 15:28:53] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/ai-la-co-hoi-de-phu-nu-the-hien-vai-tro-quan-trong-5149809.html
+[2026-11-28 15:28:54] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/chelsea-thua-tran-thu-ba-lien-tiep-o-ngoai-hang-anh-5149611.html
+[2026-11-28 15:28:55] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/du-lich-chua-lanh-bang-y-hoc-co-truyen-5149679.html
+[2026-11-28 15:28:55] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/an-choi-o-con-pho-thu-vi-nhat-the-gioi-5147072.html
+[2026-11-28 15:28:56] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/sieu-dau-bep-anh-dan-chuong-trinh-top-gear-5149403.html
+[2026-11-28 15:28:57] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/kun-runner-ha-noi-5149765.html
+[2026-11-28 15:28:57] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/nga-bien-che-tau-ngam-dau-tien-chuyen-mang-ten-lua-sieu-vuot-am-5149827.html
+[2026-11-28 15:28:58] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/dau-tu-100-trieu-vao-chung-khoan-toi-cay-dang-lo-gan-40-trieu-5149672.html
+[2026-11-28 15:28:59] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/runner-hao-hung-truoc-gio-chinh-phuc-duong-chay-dem-ha-noi-5149814.html
+[2026-11-28 15:29:00] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/bournemouth-co-may-chien-thang-moi-cua-bong-da-anh-5149593.html
+[2026-11-28 15:29:00] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/xe-tang-t-1-cua-viet-nam-lan-dau-ra-mat-tai-trien-lam-quoc-phong-5149735.html
+[2026-11-28 15:29:01] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/giam-doc-han-quoc-pha-luat-cong-ty-de-cuoi-nhan-vien-viet-5147721.html
+[2026-11-28 15:29:01] [INFO] [AINewsStudio.rss_parser]: Fetching RSS feed from: https://vnexpress.net/rss/the-gioi.rss
+[2026-11-28 15:29:02] [INFO] [AINewsStudio.rss_parser]: Parsed 60 items from https://vnexpress.net/rss/the-gioi.rss
+[2026-11-28 15:29:02] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/gioi-trung-luu-trung-quoc-that-hau-bao-quay-lung-voi-ao-long-vu-cao-cap-5149906.html
+[2026-11-28 15:29:03] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/italy-to-ong-zelensky-noi-doi-ve-vu-tap-kich-tau-nga-o-libya-5149904.html
+[2026-11-28 15:29:03] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/an-do-sap-trien-khai-to-hop-s-400-bao-ve-gioi-tuyen-giap-pakistan-5149855.html
+[2026-11-28 15:29:04] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/gan-290-000-nguoi-canada-ky-ten-keu-goi-truc-xuat-dai-su-my-5149879.html
+[2026-11-28 15:29:04] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/nguoi-kiev-giang-co-giua-di-hay-o-truoc-mua-dong-toi-tam-5149517.html
+[2026-11-28 15:29:05] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/tin-tac-xam-nhap-nen-tang-dam-may-chu-chot-cua-quan-doi-my-5149863.html
+[2026-11-28 15:29:06] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/vi-the-kho-lay-chuyen-cua-cac-ty-phu-cong-nghe-lam-tai-nhieu-tat-5149412.html
+[2026-11-28 15:29:06] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/co-che-lam-nen-suc-huy-diet-cua-ve-tinh-mang-dau-dan-hat-nhan-5149262.html
+[2026-11-28 15:29:07] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/ukraine-tuyen-bo-tap-kich-nha-may-san-xuat-nhien-lieu-ten-lua-cua-nga-5149808.html
+[2026-11-28 15:29:08] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/thu-tuong-campuchia-den-viet-nam-5149818.html
+[2026-11-28 15:29:08] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/ong-zelensky-that-vong-khi-ong-trump-coi-ong-putin-la-ban-5149791.html
+[2026-11-28 15:29:09] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/mon-an-co-chiec-non-dep-duoc-ong-trump-khen-ngoi-o-apec-5149720.html
+[2026-11-28 15:29:09] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/nhung-nguoi-my-chi-thay-kinh-te-tang-truong-tren-giay-5149126.html
+[2026-11-28 15:29:10] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/thu-tuong-le-minh-hung-chu-tri-le-don-thu-tuong-lao-5149771.html
+[2026-11-28 15:29:11] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/cuoc-dua-thao-ngoi-no-hat-nhan-voi-nga-tren-bien-baltic-5149711.html
+[2026-11-28 15:29:11] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/iran-tuyen-bo-ban-canh-cao-buoc-f-16-my-bo-nhiem-vu-5149640.html
+[2026-11-28 15:29:12] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/viet-nam-se-to-chuc-hon-200-hoat-dong-cho-nam-apec-2027-5149664.html
+[2026-11-28 15:29:13] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/ai-cap-bat-giu-tai-xe-gay-ra-hoa-nguc-o-thu-do-5149686.html
+[2026-11-28 15:29:13] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/anh-mat-lien-lac-voi-khoang-50-000-linh-du-bi-chien-luoc-5149638.html
+[2026-11-28 15:29:14] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/mon-an-yeu-thich-cua-tong-thong-putin-khi-toi-tham-quyen-du-apec-5149572.html
+[2026-11-28 15:29:15] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/khach-san-tong-thong-trump-o-tai-tham-quyen-thanh-diem-nong-check-in-5149478.html
+[2026-11-28 15:29:16] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/pham-nhan-mang-thai-trom-xe-tu-de-tron-trai-5149463.html
+[2026-11-28 15:29:16] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/khoanh-khac-uav-nga-tap-kich-vu-khi-laser-vua-ra-tran-cua-ukraine-5149491.html
+[2026-11-28 15:29:17] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/ly-do-nguoi-chau-au-dua-nhau-tich-tru-do-sinh-ton-5149399.html
+[2026-11-28 15:29:18] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/ong-trump-ca-ngoi-vo-con-cua-jensen-huang-5149480.html
+[2026-11-28 15:29:18] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/lau-nam-goc-giai-mat-ho-so-du-an-ham-giau-ufo-5149444.html
+[2026-11-28 15:29:19] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/ong-trump-sua-noi-dung-ve-ukraine-trong-tuyen-bo-chung-voi-lanh-dao-nato-5149455.html
+[2026-11-28 15:29:30] [INFO] [AINewsStudio.main]: Application closed cleanly.
+[2026-11-28 15:30:37] [INFO] [AINewsStudio.database]: Initializing database schema...
+[2026-11-28 15:30:37] [INFO] [AINewsStudio.tts_manager]: Using cached audio: test_voice_1b2716204abf.mp3 (3.60s)
+[2026-11-28 15:31:44] [INFO] [AINewsStudio.database]: Initializing database schema...
+[2026-11-28 15:31:44] [INFO] [AINewsStudio.tts_manager]: Using cached audio: test_voice_1b2716204abf.mp3 (3.60s)
+[2026-11-28 15:32:45] [INFO] [AINewsStudio.main]: Starting AI News Video Studio...
+[2026-11-28 15:32:45] [INFO] [AINewsStudio.database]: Initializing database schema...
+[2026-11-28 15:32:45] [INFO] [AINewsStudio.main]: Launching PyWebView desktop runtime...
+[2026-11-28 15:33:08] [INFO] [AINewsStudio.task_manager]: Starting task [cd41e7f3-b460-435d-8226-b2320d810a24]
+[2026-11-28 15:33:08] [INFO] [AINewsStudio.rss_parser]: Fetching RSS feed from: https://vnexpress.net/rss/tin-moi-nhat.rss
+[2026-11-28 15:33:09] [INFO] [AINewsStudio.rss_parser]: Parsed 46 items from https://vnexpress.net/rss/tin-moi-nhat.rss
+[2026-11-28 15:33:09] [INFO] [AINewsStudio.rss_parser]: Fetching RSS feed from: https://vnexpress.net/rss/the-gioi.rss
+[2026-11-28 15:33:09] [INFO] [AINewsStudio.rss_parser]: Parsed 60 items from https://vnexpress.net/rss/the-gioi.rss
+[2026-11-28 15:33:10] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/ong-trump-sua-noi-dung-ve-ukraine-trong-tuyen-bo-chung-voi-lanh-dao-nato-5149455.html
+[2026-11-28 15:33:10] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/cong-nghe-giup-ice-bam-theo-nguoi-nhap-cu-khap-nuoc-my-5148562.html
+[2026-11-28 15:33:11] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/bao-ap-vao-mien-dong-nuoc-my-gan-mot-trieu-ho-mat-dien-5149407.html
+[2026-11-28 15:33:11] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/suc-hut-kho-gat-bo-cua-harry-va-meghan-tai-anh-5148744.html
+[2026-11-28 15:33:12] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/ky-thuat-vien-phong-khong-italy-thiet-mang-vi-uav-iran-5149391.html
+[2026-11-28 15:33:13] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/tong-thong-trump-nghi-ngo-so-lieu-gdp-my-bi-lam-gia-5149390.html
+[2026-11-28 15:33:13] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/nga-ban-giao-250-thi-the-quan-nhan-cho-ukraine-5149363.html
+[2026-11-28 15:33:14] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/ngoi-no-hat-nhan-khien-hai-lanh-dao-bac-au-dien-dam-voi-ong-putin-5148947.html
+[2026-11-28 15:33:15] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/khu-cong-nghiep-o-kiev-chay-xuyen-dem-sau-khi-trung-ten-lua-s-400-nga-5149283.html
+[2026-11-28 15:33:15] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/israel-doa-ep-1-trieu-nguoi-roi-bo-nha-cua-o-dai-gaza-5149356.html
+[2026-11-28 15:33:16] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/ket-sat-chua-55-000-usd-4-nam-khong-ai-nhan-5149310.html
+[2026-11-28 15:33:17] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/viet-nam-khuyen-nghi-kieu-bao-ve-thu-tuc-thue-khi-ve-nuoc-dip-tet-5149331.html
+[2026-11-28 15:33:17] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/nga-to-ukraine-tim-cach-mo-rong-xung-dot-ra-dia-trung-hai-bien-baltic-5149341.html
+[2026-11-28 15:33:18] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/de-nghi-my-danh-gia-khach-quan-ve-van-de-bao-ho-so-huu-tri-tue-cua-viet-nam-5149314.html
+[2026-11-28 15:33:18] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/pho-tu-lenh-khong-quan-vu-tru-nga-bi-bat-5149326.html
+[2026-11-28 15:33:19] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/luc-luong-libya-doa-dap-tra-ukraine-sau-vu-danh-chim-tau-chien-nga-5149220.html
+[2026-11-28 15:33:20] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/cu-nga-ngua-cua-ngoi-sao-chinh-tri-trung-quoc-5149210.html
+[2026-11-28 15:33:20] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/ong-trump-neu-ly-do-chua-chon-phat-ngon-vien-nha-trang-moi-5149091.html
+[2026-11-28 15:33:21] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/ha-vien-nga-duyet-ngan-sach-quoc-phong-cao-nhat-tu-sau-chien-tranh-lanh-5149235.html
+[2026-11-28 15:33:21] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/no-lon-tai-nha-may-loc-dau-o-bangkok-5149248.html
+[2026-11-28 15:33:22] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/anh-yeu-cau-100-000-linh-du-bi-chuan-bi-cho-chien-tranh-5149190.html
+[2026-11-28 15:33:23] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/elon-musk-hua-tang-hai-co-phieu-spacex-cho-moi-tre-em-tai-my-5149185.html
+[2026-11-28 15:33:23] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/ukraine-tuyen-bo-lan-dau-ha-uav-phan-luc-nga-bang-vu-khi-laser-5149055.html
+[2026-11-28 15:33:24] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/nguoi-dan-ong-kiem-7-500-usd-moi-thang-nho-noi-mi-trong-oto-5149175.html
+[2026-11-28 15:33:25] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/gia-dinh-pho-tong-thong-my-phuc-vu-bua-an-cho-binh-si-5149073.html
+[2026-11-28 15:33:25] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/houthi-tan-cong-nha-may-loc-dau-lon-nhat-arab-saudi-5149076.html
+[2026-11-28 15:33:26] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/may-bay-nao-loan-vi-hanh-khach-muon-mo-cua-giua-troi-5149052.html
+[2026-11-28 15:33:27] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/song-du-danh-sap-cau-tau-o-california-5149007.html
+[2026-11-28 15:33:27] [INFO] [AINewsStudio.rss_parser]: Fetching RSS feed from: https://vnexpress.net/rss/so-hoa.rss
+[2026-11-28 15:33:28] [INFO] [AINewsStudio.rss_parser]: Parsed 60 items from https://vnexpress.net/rss/so-hoa.rss
+[2026-11-28 15:33:28] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/roi-loan-ben-trong-bo-phan-kiem-duyet-noi-dung-cua-meta-5149793.html
+[2026-11-28 15:33:29] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/than-dong-terence-tao-keu-goi-chuyen-sang-toan-hoc-2-0-vi-ai-5149544.html
+[2026-11-28 15:33:29] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/nu-ty-phu-dung-sau-thanh-cong-cua-spacex-5149335.html
+[2026-11-28 15:33:30] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/8-nha-khoa-hoc-danh-tieng-gop-mat-tai-tuan-le-vinfuture-2026-5149924.html
+[2026-11-28 15:33:31] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/tham-vong-lien-hanh-tinh-nang-gia-tri-spacex-cua-elon-musk-5149606.html
+[2026-11-28 15:33:31] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/nvidia-yeu-cau-doi-tac-dung-chuyen-chip-den-bon-nuoc-dong-nam-a-5149453.html
+[2026-11-28 15:33:32] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/dan-cong-nghe-viet-xoay-xo-doi-nghe-trong-bao-ai-5145736.html
+[2026-11-28 15:33:33] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/mo-hop-bo-thiet-bi-internet-ve-tinh-starlink-tai-viet-nam-5149404.html
+[2026-11-28 15:33:33] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/nhieu-trang-web-mat-khach-vi-google-tra-loi-thay-5148929.html
+[2026-11-28 15:33:34] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/khao-sat-su-hai-long-cua-nguoi-dan-voi-dich-vu-hanh-chinh-cong-5149710.html
+[2026-11-28 15:33:35] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/nha-may-san-xuat-ve-tinh-lon-nhat-chau-au-khanh-thanh-5149561.html
+[2026-11-28 15:33:35] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/viet-nam-co-them-trung-tam-du-lieu-dat-du-ba-chuan-quoc-te-5149565.html
+[2026-11-28 15:33:36] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/mo-hinh-lo-phan-ung-hat-nhan-may-dao-ham-tai-geotec-hanoi-2026-5149384.html
+[2026-11-28 15:33:36] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/hang-phan-mem-lon-nhat-chau-au-co-the-sa-thai-10-000-nguoi-5149433.html
+[2026-11-28 15:33:37] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/laptop-2-trong-1-gia-gan-40-trieu-dong-5148177.html
+[2026-11-28 15:33:38] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/10-nam-nha-khoa-hoc-viet-tim-cach-dua-may-chieu-tia-plasma-vao-ung-dung-5144994.html
+[2026-11-28 15:33:38] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/sunhouse-doat-giai-may-loc-nuoc-ro-hydrogen-duoc-yeu-thich-nhat-5149725.html
+[2026-11-28 15:33:39] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/ai-tao-cu-phanh-ngan-rui-ro-dong-tien-tren-momo-5148006.html
+[2026-11-28 15:33:40] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/fpt-telecom-tham-gia-dau-tu-tuyen-cap-bien-2-500-km-viet-nam-singapore-5149431.html
+[2026-11-28 15:33:40] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/san-tien-so-dau-tien-huy-niem-yet-tien-ao-pi-5149354.html
+[2026-11-28 15:33:41] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/viettel-bat-dau-cung-cap-internet-ve-tinh-starlink-5149233.html
+[2026-11-28 15:33:41] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/tau-nasa-lam-bet-be-mat-tieu-hanh-tinh-sau-va-cham-5149158.html
+[2026-11-28 15:33:42] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/my-cho-phep-spacex-trien-khai-mot-trieu-ve-tinh-5149014.html
+[2026-11-28 15:33:43] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/khoi-cong-tuyen-cap-quang-bien-dau-tien-do-nguoi-viet-lam-chu-5149069.html
+[2026-11-28 15:33:43] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/cach-apple-giai-bai-toan-ung-dung-cho-iphone-duo-5146198.html
+[2026-11-28 15:33:44] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/metro-cao-toc-gop-phan-nang-kha-nang-lam-chu-cong-nghe-cua-viet-nam-5149342.html
+[2026-11-28 15:33:45] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/han-quoc-vien-tro-30-trieu-usd-thuc-day-nghien-cuu-tai-viet-nam-5149295.html
+[2026-11-28 15:33:45] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/viet-nam-khong-the-chi-lam-lap-rap-trong-nganh-ban-dan-5148931.html
+[2026-11-28 15:33:46] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/chang-trai-16-tuoi-lap-startup-ten-lua-dan-duong-bang-ai-5148691.html
+[2026-11-28 15:33:47] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/tac-nhan-ai-thiet-ke-kien-truc-cpu-tu-con-so-0-5148262.html
+[2026-11-28 15:33:47] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/ben-trong-trung-tam-du-lieu-hien-dai-nhat-cua-fpt-5149085.html
+[2026-11-28 15:33:48] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/cong-nghe-anh-sang-giup-bao-ton-mo-lanh-khi-phau-thuat-ung-thu-5148857.html
+[2026-11-28 15:33:49] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/nhom-ky-su-viet-duoc-binance-chon-danh-gia-bao-mat-sau-vu-hack-ty-usd-5148905.html
+[2026-11-28 15:33:49] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/tro-dua-cua-nha-nghien-cuu-anthropic-gay-phan-no-gioi-toan-hoc-5148868.html
+[2026-11-28 15:33:50] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/dich-vu-nhac-truc-tuyen-tidal-cam-nhac-ai-5148751.html
+[2026-11-28 15:33:50] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/trung-quoc-dua-phi-hanh-gia-nuoc-ngoai-dau-tien-len-tram-thien-cung-5148770.html
+[2026-11-28 15:33:51] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/may-chu-ai-tang-gia-den-45-du-da-ky-hop-dong-5148227.html
+[2026-11-28 15:33:52] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/viet-nam-tung-buoc-tham-gia-vao-chuoi-cung-ung-nang-luong-hat-nhan-5148939.html
+[2026-11-28 15:33:52] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/dong-cong-binh-chon-may-loc-nuoc-ro-hydrogen-duoc-yeu-thich-5149193.html
+[2026-11-28 15:33:53] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/hung-yen-tim-loi-giai-bang-cong-nghe-cho-doanh-nghiep-5148648.html
+[2026-11-28 15:33:53] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/microsoft-bat-bao-dong-do-sau-su-co-sap-he-thong-5148516.html
+[2026-11-28 15:33:54] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/jensen-huang-cuoc-hop-kho-khan-nhat-la-buoi-tro-chuyen-voi-vo-5148522.html
+[2026-11-28 15:33:55] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/musk-nhieu-cong-nhan-tai-trung-tam-du-lieu-spacex-tung-lam-pha-che-boc-xep-5148237.html
+[2026-11-28 15:33:55] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/loa-devialet-phantom-lay-cam-hung-tu-tay-dua-f1-ra-mat-5148874.html
+[2026-11-28 15:33:56] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/vietcombank-ra-mat-ung-dung-tich-hop-thanh-toan-va-quan-ly-kinh-doanh-5148482.html
+[2026-11-28 15:33:57] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/bai-toan-kho-nhat-the-gioi-thoi-bung-cuoc-do-suc-giua-con-nguoi-va-ai-5148183.html
+[2026-11-28 15:33:57] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/tp-hcm-mien-tien-thue-dat-50-nam-cho-nha-dau-tu-trung-tam-du-lieu-5148431.html
+[2026-11-28 15:33:58] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/man-tai-xuat-cua-hai-ceo-quyen-luc-trong-gioi-ai-5148305.html
+[2026-11-28 15:33:58] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/mo-hinh-iphone-air-2-va-iphone-18-lo-dien-5148224.html
+[2026-11-28 15:33:59] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/thong-diep-5-tu-cua-elon-musk-khi-jensen-huang-phuc-chuc-5148278.html
+[2026-11-28 15:34:00] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/khoanh-khac-nhan-vien-chao-don-jensen-huang-tro-lai-nvidia-5148274.html
+[2026-11-28 15:34:01] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/the-gioi-chua-san-sang-cho-nhung-cu-soc-thoi-ai-5146969.html
+[2026-11-28 15:34:02] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/concordia-ai-co-van-phia-sau-cac-ong-lon-cong-nghe-trung-quoc-5147189.html
+[2026-11-28 15:34:03] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/robot-va-tau-vu-tru-nasa-cung-gap-su-co-tren-sao-hoa-5147991.html
+[2026-11-28 15:34:03] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/nu-ky-su-dung-sau-mo-hinh-ai-lam-phim-gay-sot-o-trung-quoc-5146432.html
+[2026-11-28 15:34:04] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/30-nha-khoa-hoc-tre-viet-nam-duoc-chon-du-dai-hoi-tai-nga-5148222.html
+[2026-11-28 15:34:05] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/tp-hcm-phat-trien-mo-hinh-do-thi-gan-voi-khoa-hoc-cong-nghe-5148194.html
+[2026-11-28 15:34:05] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/tau-cho-hang-chay-dien-lon-nhat-the-gioi-5148119.html
+[2026-11-28 15:34:06] [INFO] [AINewsStudio.rss_parser]: Fetching RSS feed from: https://vnexpress.net/rss/kinh-doanh.rss
+[2026-11-28 15:34:07] [INFO] [AINewsStudio.rss_parser]: Parsed 60 items from https://vnexpress.net/rss/kinh-doanh.rss
+[2026-11-28 15:34:07] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/cong-ty-chua-tung-lo-suot-108-nam-5149967.html
+[2026-11-28 15:34:08] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/vi-sao-sup-lo-xa-lach-trung-quoc-vao-viet-nam-tang-dot-bien-5149841.html
+[2026-11-28 15:34:08] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/nguoi-my-chat-vat-san-giam-gia-black-friday-5149928.html
+[2026-11-28 15:34:09] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/ong-trump-tung-van-dong-venezuela-iraq-roi-opec-5149903.html
+[2026-11-28 15:34:09] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/cai-tao-chung-cu-cu-chu-can-ho-duoc-boi-thuong-the-nao-tu-giua-2027-5149304.html
+[2026-11-28 15:34:10] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/dragon-capital-de-xuat-viet-nam-thu-nghiem-phat-hanh-trai-phieu-panda-dim-sum-5149819.html
+[2026-11-28 15:34:11] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/co-1-5-ty-dong-nen-dau-tu-gi-khi-nghi-huu-5149450.html
+[2026-11-28 15:34:11] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/viet-nam-co-the-dat-gdp-binh-quan-dau-nguoi-len-toi-30-000-usd-vao-2045-5149684.html
+[2026-11-28 15:34:12] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/moody-s-nang-xep-hang-tin-nhiem-viet-nam-len-sat-nguong-dau-tu-5149782.html
+[2026-11-28 15:34:13] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/con-gai-ong-nguyen-quoc-ky-lam-pho-tong-giam-doc-vietravel-5149764.html
+[2026-11-28 15:34:13] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/cptpp-se-dam-phan-ket-nap-uae-indonesia-va-philippines-5149696.html
+[2026-11-28 15:34:14] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/trang-trai-co-the-tiet-kiem-tram-trieu-dong-tien-dien-nho-nang-luong-mat-troi-5149629.html
+[2026-11-28 15:34:14] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/moi-luong-vang-tang-1-5-trieu-dong-len-cao-nhat-mot-tuan-5149683.html
+[2026-11-28 15:34:15] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/co-phieu-dau-khi-bung-no-5149677.html
+[2026-11-28 15:34:16] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/tp-hcm-dong-duc-ha-noi-tram-lang-ngay-black-friday-5149598.html
+[2026-11-28 15:34:16] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/thu-tuong-thue-my-ap-voi-viet-nam-se-thap-hon-nhieu-muc-35-5149602.html
+[2026-11-28 15:34:17] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/chung-khoan-phai-la-kenh-huy-dong-von-trung-dai-han-5149538.html
+[2026-11-28 15:34:18] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/hang-loat-thuong-hieu-toan-cau-khong-tham-gia-black-friday-5149512.html
+[2026-11-28 15:34:18] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/thue-moi-cua-ong-trump-them-thu-thach-thuong-mai-my-trung-5149255.html
+[2026-11-28 15:34:19] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/nha-dau-tu-chung-khoan-kiet-suc-5149348.html
+[2026-11-28 15:34:20] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/nguoi-tieu-dung-bot-man-ma-voi-black-friday-5149368.html
+[2026-11-28 15:34:20] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/thu-tuong-de-nghi-tang-ket-noi-giua-cptpp-asean-va-eu-5149379.html
+[2026-11-28 15:34:21] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/co-nen-mo-the-tin-dung-de-lay-luot-vao-phong-cho-san-bay-5147047.html
+[2026-11-28 15:34:21] [INFO] [AINewsStudio.settings]: Updated all application settings.
+[2026-11-28 15:34:22] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/evnhcmc-cap-dien-on-dinh-cho-san-xuat-cuoi-nam-5149715.html
+[2026-11-28 15:34:22] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/sun-phuquoc-airways-khai-thac-duong-bay-thu-4-den-trung-quoc-5149706.html
+[2026-11-28 15:34:23] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/vinenergo-khoi-cong-du-an-dien-mat-troi-tai-philippines-5149650.html
+[2026-11-28 15:34:23] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/mua-sam-ket-hop-giai-tri-tao-suc-hut-tren-shopee-dip-11-11-5149467.html
+[2026-11-28 15:34:24] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/tp-hcm-moi-singapore-phat-trien-3-nhom-ha-tang-chien-luoc-5149290.html
+[2026-11-28 15:34:25] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/cac-ty-phu-viet-mat-gan-3-ty-usd-sau-phien-chung-khoan-giam-58-diem-5149293.html
+[2026-11-28 15:34:25] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/bo-cong-thuong-viet-nam-dua-cam-ket-chua-co-tien-le-khi-dam-phan-thuong-mai-voi-my-5149271.html
+[2026-11-28 15:34:26] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/chung-khoan-giam-gan-58-diem-5149245.html
+[2026-11-28 15:34:27] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/gia-xang-dau-moi-nhat-hom-nay-26-11-5149212.html
+[2026-11-28 15:34:27] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/san-carbon-viet-nam-gan-nhu-khong-co-giao-dich-5149207.html
+[2026-11-28 15:34:28] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/vi-sao-ong-trump-ap-them-thue-nhap-khau-bat-chap-lam-phat-5149098.html
+[2026-11-28 15:34:29] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/ca-phe-rot-gia-con-15-000-dong-mot-kg-5148632.html
+[2026-11-28 15:34:29] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/hon-tram-co-phieu-tren-san-co-gia-ngang-ly-tra-da-5148970.html
+[2026-11-28 15:34:30] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/co-phieu-bong-bach-tuyet-len-muc-cao-chua-tung-co-5149072.html
+[2026-11-28 15:34:31] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/vi-sao-chanh-ngon-tay-co-noi-gia-2-trieu-cho-chi-vai-tram-nghin-dong-5147670.html
+[2026-11-28 15:34:31] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/ngan-hang-van-chao-lai-suat-tiet-kiem-toi-9-6-mot-nam-5148499.html
+[2026-11-28 15:34:32] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/nguoi-dan-tinh-de-sen-chi-tieu-dip-cuoi-nam-5148820.html
+[2026-11-28 15:34:33] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/bo-cong-thuong-thue-bo-sung-my-de-xuat-ap-voi-viet-nam-co-the-giam-5148936.html
+[2026-11-28 15:34:33] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/kn-holdings-va-vietcombank-ky-ket-hop-tac-toan-dien-5149252.html
+[2026-11-28 15:34:34] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/vietjet-hop-tac-phat-trien-du-lich-va-quang-ba-di-san-tai-hue-5149028.html
+[2026-11-28 15:34:35] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/hanh-trinh-nang-chuan-sua-bot-tre-em-cua-vinamilk-5148842.html
+[2026-11-28 15:34:35] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/gia-vang-the-gioi-tang-tro-lai-sau-khi-mat-moc-3-500-usd-5148917.html
+[2026-11-28 15:34:36] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/nguoi-viet-ngay-cang-ngai-cho-lau-khi-dung-dich-vu-5148838.html
+[2026-11-28 15:34:37] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/ong-trump-de-xuat-ap-them-thue-len-14-nen-kinh-te-5148867.html
+[2026-11-28 15:34:38] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/vingroup-dam-phan-tim-quy-dat-tai-an-do-5148765.html
+[2026-11-28 15:34:38] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/chuyen-gia-doanh-nghiep-viet-con-nhieu-du-dia-vay-von-ngoai-5148683.html
+[2026-11-28 15:34:39] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/nha-dau-tu-ngoai-ban-rong-dot-bien-5148823.html
+[2026-11-28 15:34:39] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/cac-hang-ban-le-my-dung-ai-de-tinh-uu-dai-black-friday-5148597.html
+[2026-11-28 15:34:40] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/eu-siet-tran-nhap-khau-xe-hybrid-trung-quoc-5148517.html
+[2026-11-28 15:34:41] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/pnj-ha-gia-vang-nhan-tron-xuong-thap-hon-nhieu-thuong-hieu-lon-5148658.html
+[2026-11-28 15:34:41] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/quyen-luc-cua-petrodollar-lieu-co-bi-xoi-mon-5148123.html
+[2026-11-28 15:34:42] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/chu-meme-coin-ansem-noi-bi-hack-vi-tien-so-2-trieu-usd-5148604.html
+[2026-11-28 15:34:43] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/gia-vang-the-gioi-quay-dau-giam-manh-5148528.html
+[2026-11-28 15:34:43] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/nhung-nguoi-tho-dao-ham-sau-500-m-xay-pin-dien-khong-lo-5148334.html
+[2026-11-28 15:34:44] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/jensen-huang-nvidia-khong-can-ke-hoach-ke-nhiem-5148520.html
+[2026-11-28 15:34:45] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/hang-loat-ngan-hang-thay-tuong-5148503.html
+[2026-11-28 15:34:46] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://vnexpress.net/de-xuat-nghien-cuu-duong-day-sieu-cao-ap-hon-1-000-km-keo-dien-ra-bac-5148461.html
+[2026-11-28 15:34:46] [INFO] [AINewsStudio.rss_parser]: Fetching RSS feed from: https://dantri.com.vn/rss/home.rss
+[2026-11-28 15:34:47] [INFO] [AINewsStudio.rss_parser]: Parsed 100 items from https://dantri.com.vn/rss/home.rss
+[2026-11-28 15:34:47] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/kinh-doanh/lam-esg-the-nao-de-khong-qua-suc-doanh-nghiep-viet-20261128080716329.htm
+[2026-11-28 15:34:48] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/thoi-su/thu-tuong-le-minh-hung-don-cac-nha-lanh-dao-du-hoi-nghi-cap-cao-clmv-20261128150209464.htm
+[2026-11-28 15:34:49] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/bat-dong-san/tiem-nang-kinh-doanh-cua-shop-dai-lo-bon-mua-ocean-city-20261128143702023.htm
+[2026-11-28 15:34:49] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/suc-khoe/benh-vien-thong-nhat-co-pho-giam-doc-phu-trach-chuyen-mon-moi-20261128101402219.htm
+[2026-11-28 15:34:50] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/suc-khoe/dot-pha-cong-nghe-trong-quan-ly-benh-phoi-kiem-soat-lao-20261128132118642.htm
+[2026-11-28 15:34:51] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/suc-khoe/gia-lai-ghi-nhan-3-nguoi-tu-vong-do-benh-dai-trong-10-ngay-20261128132747315.htm
+[2026-11-28 15:34:52] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/suc-khoe/dau-co-vai-gay-dau-lung-o-dan-van-phong-vi-sao-de-tai-phat-20261128110309780.htm
+[2026-11-28 15:34:52] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/thoi-su/hoc-sinh-tphcm-dien-tieu-pham-tranh-tai-tim-hieu-luat-giao-thong-20261128142507439.htm
+[2026-11-28 15:34:53] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/khoa-hoc/loai-chim-nhe-nhu-vien-duong-bay-hon-6500km-trong-38-ngay-gay-kinh-ngac-20261128143419975.htm
+[2026-11-28 15:34:55] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/khoa-hoc/ha-noi-ra-mat-nen-tang-giam-sat-chuyen-doi-so-khong-chay-theo-thu-hang-20261127140348710.htm
+[2026-11-28 15:34:56] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/phap-luat/bi-mat-ben-trong-o-to-16-cho-thuong-len-lut-qua-bien-gioi-20261128140601493.htm
+[2026-11-28 15:34:57] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/cong-nghe/internet-co-dinh-viet-nam-lan-dau-lot-top-7-nhanh-nhat-the-gioi-20261128023120211.htm
+[2026-11-28 15:34:59] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/o-to-xe-may/tay-dua-marc-marquez-bat-ngo-tuyen-bo-giai-nghe-motogp-20261128125700813.htm
+[2026-11-28 15:35:00] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/o-to-xe-may/them-nha-may-lap-rap-o-to-dien-hybrid-va-erev-tai-viet-nam-20261115204402246.htm
+[2026-11-28 15:35:01] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/o-to-xe-may/phien-ban-hang-sang-cua-honda-civic-type-r-lan-dau-mo-ban-tai-nhat-ban-20261127153902136.htm
+[2026-11-28 15:35:02] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/o-to-xe-may/xe-co-bmw-hai-banh-90-nam-tuoi-duoc-chao-gia-ngang-mazda-cx-5-moi-20261128134648189.htm
+[2026-11-28 15:35:03] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/thoi-su/gia-lai-mo-dau-chuoi-hoat-dong-trong-nam-apec-2027-tai-viet-nam-20261128114054613.htm
+[2026-11-28 15:35:04] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/dt360/nha-tho-lon-ha-noi-dung-cay-thong-noel-cao-hon-chuc-met-don-giang-sinh-20261128141811251.htm
+[2026-11-28 15:35:05] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/phap-luat/vinh-long-truy-tim-bi-can-trong-vu-an-hiep-dam-tre-em-tu-21-nam-truoc-20261128123723513.htm
+[2026-11-28 15:35:06] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/dt360/hoang-yen-chibi-khuay-dong-cuoc-thi-tim-hieu-phap-luat-giao-thong-20261128141347166.htm
+[2026-11-28 15:35:06] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/du-lich/thanh-co-noi-luu-dau-cua-3-vuong-trieu-20261128010652643.htm
+[2026-11-28 15:35:07] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/the-gioi/my-danh-chan-uav-la-tiep-can-can-cu-quan-su-tai-anh-20261128140659529.htm
+[2026-11-28 15:35:08] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/thoi-su/di-lam-luc-rang-sang-nguoi-phu-nu-hot-hoang-nhan-tin-nha-ngap-sau-20261128125713399.htm
+[2026-11-28 15:35:09] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/kinh-doanh/11-doanh-nghiep-gia-nhap-vifc-da-nang-cong-bo-cam-ket-von-hon-10-ty-usd-20261128125842883.htm
+[2026-11-28 15:35:10] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/the-gioi/ly-do-italy-phan-ung-cung-ran-sau-khi-ukraine-tan-cong-tau-nga-o-libya-20261128123336590.htm
+[2026-11-28 15:35:11] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/doi-song/ha-noi-cuoc-gap-hy-huu-cua-co-gai-mat-dien-thoai-va-ke-trom-o-cua-hang-20261127145050091.htm
+[2026-11-28 15:35:12] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/thoi-su/phuong-tam-thang-o-tphcm-xay-cong-vien-gan-30-ty-dong-phuc-vu-nguoi-dan-20261128131234564.htm
+[2026-11-28 15:35:13] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/giao-duc/nu-sinh-lop-7-bi-ban-dap-vao-mat-bat-quy-giua-lop-xin-loi-20261128091402901.htm
+[2026-11-28 15:35:13] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/dt360/giong-doc-huyen-thoai-vov-vang-len-trong-le-vieng-nsut-kim-cuc-20261128121743955.htm
+[2026-11-28 15:35:14] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/giao-duc/dai-hoc-hue-dat-muc-tieu-tro-thanh-dai-hoc-quoc-gia-vao-nam-2030-20261128094524356.htm
+[2026-11-28 15:35:14] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/dt360/soi-noi-man-tranh-tai-kien-thuc-giao-thong-cua-hoc-sinh-tai-tphcm-20261128123158171.htm
+[2026-11-28 15:35:15] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/thoi-su/mua-lon-duong-o-nha-trang-bien-thanh-bien-nuoc-20261128123418726.htm
+[2026-11-28 15:35:16] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/giao-duc/toan-canh-cuoc-thi-tim-hieu-luat-giao-thong-cua-hoc-sinh-tphcm-20261128122605323.htm
+[2026-11-28 15:35:17] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/doi-song/hoan-thien-con-nguoi-truoc-khi-lam-ra-san-pham-cach-nhin-khac-ve-chat-luong-nhat-ban-tu-panasonic-20261128113135693.htm
+[2026-11-28 15:35:18] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/thoi-su/de-xuat-chuyen-toan-bo-hoat-dong-don-tra-khach-tu-ga-ha-noi-ve-phu-xuyen-20261128124722952.htm
+[2026-11-28 15:35:19] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/thoi-su/hoc-sinh-o-tphcm-phan-tich-clip-giao-thong-gianh-thuong-35-trieu-dong-20261128123821014.htm
+[2026-11-28 15:35:20] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/bat-dong-san/tphcm-dat-muc-tieu-tang-khoang-200000-can-nha-o-xa-hoi-gan-metro-20261128114357789.htm
+[2026-11-28 15:35:20] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/the-gioi/ukraine-de-xuat-ngung-ban-voi-nga-o-bien-den-20261128120822464.htm
+[2026-11-28 15:35:21] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/kinh-doanh/tu-ong-chu-o-cho-den-doanh-nghiep-chay-dua-livestream-ban-hang-mua-tet-20261126234027812.htm
+[2026-11-28 15:35:21] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/thoi-su/viet-nam-chu-tri-hoi-nghi-cap-cao-clmv-lan-thu-12-va-acmecs-lan-thu-11-20261128113810861.htm
+[2026-11-28 15:35:22] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/bat-dong-san/chu-can-ho-cu-co-the-nhan-tien-dat-khi-chung-cu-bi-pha-do-20261128104902494.htm
+[2026-11-28 15:35:22] [INFO] [AINewsStudio.settings]: Updated all application settings.
+[2026-11-28 15:35:23] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/suc-khoe/nhieu-nguoi-tre-chon-may-loc-nuoc-tu-nhac-lich-thay-loi-20261128110033978.htm
+[2026-11-28 15:35:24] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/the-gioi/chien-su-ukraine-2811-the-co-dao-nguoc-o-dnipropetrovsk-20261128095907958.htm
+[2026-11-28 15:35:24] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/the-gioi/ba-melania-trump-co-the-dai-dien-my-trong-dam-phan-nga-ukraine-20261128104223941.htm
+[2026-11-28 15:35:25] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/noi-vu/cuoc-tim-kiem-nguoi-linh-duoc-bao-tu-va-ket-qua-khong-ngo-20261128081157608.htm
+[2026-11-28 15:35:25] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/thoi-su/hanh-trinh-tim-ra-ho-chon-tap-the-99-liet-si-o-cong-vien-le-thi-rieng-20261127232445165.htm
+[2026-11-28 15:35:26] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/tinh-yeu-gioi-tinh/toi-soc-den-muc-quen-ca-danh-ghen-khi-thay-dung-nhan-nguoi-tinh-cua-chong-20261127100807030.htm
+[2026-11-28 15:35:27] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/bat-dong-san/vi-sao-lai-suat-cho-vay-mua-nha-chua-giam-nhu-ky-vong-20261128102247428.htm
+[2026-11-28 15:35:27] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/kinh-doanh/ngan-hang-tang-lai-suat-uu-dai-keo-khach-gui-tiet-kiem-cuoi-nam-20261128095649188.htm
+[2026-11-28 15:35:28] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/giao-duc/tuyen-sinh-2027-de-xuat-siet-dieu-chinh-so-goi-trung-tuyen-o-vong-cuoi-20261127171322394.htm
+[2026-11-28 15:35:29] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/doi-song/me-chong-lam-dieu-dac-biet-voi-2-dau-lon-trong-dam-cuoi-trai-ut-20261127181037501.htm
+[2026-11-28 15:35:29] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/doi-song/dam-ninh-binh-tang-830-xe-may-dien-vinfast-tri-an-nguoi-lao-dong-20261128101035498.htm
+[2026-11-28 15:35:30] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/kinh-doanh/loat-su-co-an-ninh-mang-boc-lo-rui-ro-kinh-te-nhieu-nuoc-phuong-tay-20261128092418100.htm
+[2026-11-28 15:35:31] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/kinh-doanh/amaccao-va-triet-ly-kien-tao-nhung-cong-trinh-tu-su-tu-te-20261127194152638.htm
+[2026-11-28 15:35:31] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/lao-dong-viec-lam/viet-nam-thuc-day-co-hoi-viec-lam-tai-nhat-ban-theo-chuong-trinh-moi-20261128100008376.htm
+[2026-11-28 15:35:32] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/doi-song/sam-do-mua-dong-tai-uniqlo-voi-ngan-sach-chua-toi-2-trieu-dong-20261128100120433.htm
+[2026-11-28 15:35:33] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/the-gioi/nuoc-co-vua-danh-vua-dam-tai-ukraine-va-phep-thu-voi-no-luc-hoa-giai-tu-my-20261128100409858.htm
+[2026-11-28 15:35:33] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/giai-tri/le-phuong-tuoi-41-lien-tiep-gay-sot-man-anh-nhan-sac-ngay-cang-thang-hang-20261128080032617.htm
+[2026-11-28 15:35:34] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/lao-dong-viec-lam/bo-noi-vu-lam-ro-quy-dinh-tra-luong-cho-lao-dong-nuoc-ngoai-tai-viet-nam-20261128085943802.htm
+[2026-11-28 15:35:34] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/suc-khoe/thsbs-cao-thi-thuy-ca-the-hoa-dieu-tri-ivf-tu-goc-nhin-di-truyen-sinh-san-20261127233514048.htm
+[2026-11-28 15:35:35] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/o-to-xe-may/byd-khai-truong-dai-ly-tai-ninh-binh-va-ra-mat-sealion-5-dm-i-20261127175118891.htm
+[2026-11-28 15:35:36] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/giai-tri/ban-giao-chuc-nang-nhiem-vu-dien-anh-bo-doi-bien-phong-ve-dien-anh-quan-doi-nhan-dan-20261127235040367.htm
+[2026-11-28 15:35:36] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/the-thao/xac-dinh-32-doi-di-tiep-va-cac-cap-dau-vong-116-u17-world-cup-2026-20261128091432840.htm
+[2026-11-28 15:35:37] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/the-thao/u17-viet-nam-ve-nuoc-khep-lai-hanh-trinh-lich-su-tai-u17-world-cup-2026-20261128094152320.htm
+[2026-11-28 15:35:37] [INFO] [AINewsStudio.task_manager]: Starting task [bc7cfd62-973b-493b-a6b0-d357cd9e8a62]
+[2026-11-28 15:35:37] [INFO] [AINewsStudio.script_writer]: Generating AI script for article #22...
+[2026-11-28 15:35:38] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/the-thao/hlv-pochettino-tiet-lo-cach-cuu-man-utd-khoi-tham-hoa-xuong-hang-20261128092649032.htm
+[2026-11-28 15:35:38] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/noi-vu/phuong-o-da-nang-tiep-tuc-sap-nhap-to-dan-pho-20261127174204714.htm
+[2026-11-28 15:35:38] [ERROR] [AINewsStudio.script_writer]: Failed to generate script: Bị chuyển hướng về trang đăng nhập Google (identityfrontend): Cookie của bạn bị thiếu hoặc đã hết hạn. Hãy copy toàn bộ Cookie từ gemini.google.com.
+Traceback (most recent call last):
+  File "D:\PROJECT-PYTHON\T11-2016\ai-news-studio\backend\ai\script_writer.py", line 76, in generate_script_for_article
+    raw_response = ai_client.generate_text(prompt, temperature=0.7)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\PROJECT-PYTHON\T11-2016\ai-news-studio\backend\ai\gemini_client.py", line 133, in generate_text
+    return asyncio.run(_gen())
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\thanh\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 194, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\thanh\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\thanh\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 686, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "D:\PROJECT-PYTHON\T11-2016\ai-news-studio\backend\ai\gemini_client.py", line 130, in _gen
+    await self._init_client(client)
+  File "D:\PROJECT-PYTHON\T11-2016\ai-news-studio\backend\ai\gemini_client.py", line 104, in _init_client
+    await asyncio.wait_for(client.init(), timeout=45.0)
+  File "C:\Users\thanh\AppData\Local\Programs\Python\Python312\Lib\asyncio\tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "C:\Users\thanh\AppData\Local\Programs\Python\Python312\Lib\site-packages\gemini_webapi\client.py", line 330, in init
+    await self._init_rpc()
+  File "C:\Users\thanh\AppData\Local\Programs\Python\Python312\Lib\site-packages\gemini_webapi\client.py", line 523, in _init_rpc
+    await self._fetch_user_status()
+  File "C:\Users\thanh\AppData\Local\Programs\Python\Python312\Lib\site-packages\gemini_webapi\client.py", line 540, in _fetch_user_status
+    response = await self._batch_execute(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\PROJECT-PYTHON\T11-2016\ai-news-studio\backend\ai\gemini_client.py", line 23, in _patched_batch_execute
+    raise AuthError(
+gemini_webapi.exceptions.AuthError: Bị chuyển hướng về trang đăng nhập Google (identityfrontend): Cookie của bạn bị thiếu hoặc đã hết hạn. Hãy copy toàn bộ Cookie từ gemini.google.com.
+[2026-11-28 15:35:38] [ERROR] [AINewsStudio.task_manager]: Task [bc7cfd62-973b-493b-a6b0-d357cd9e8a62] failed: Bị chuyển hướng về trang đăng nhập Google (identityfrontend): Cookie của bạn bị thiếu hoặc đã hết hạn. Hãy copy toàn bộ Cookie từ gemini.google.com.
+Traceback (most recent call last):
+  File "D:\PROJECT-PYTHON\T11-2016\ai-news-studio\backend\workers\task_manager.py", line 88, in _run_task
+    result = func(task_id=task_id, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\PROJECT-PYTHON\T11-2016\ai-news-studio\backend\api_bridge.py", line 132, in _task
+    raise RuntimeError(res.get("error", "Lỗi tạo kịch bản"))
+RuntimeError: Bị chuyển hướng về trang đăng nhập Google (identityfrontend): Cookie của bạn bị thiếu hoặc đã hết hạn. Hãy copy toàn bộ Cookie từ gemini.google.com.
+
+[2026-11-28 15:35:39] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/thoi-su/xe-tang-t-1-do-viet-nam-che-tao-lan-dau-ra-mat-tai-trien-lam-quoc-phong-20261128092209992.htm
+[2026-11-28 15:35:40] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/noi-vu/nghi-viec-2-nam-co-duoc-huong-bao-hiem-that-nghiep-20261128090516980.htm
+[2026-11-28 15:35:40] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/kinh-doanh/gia-dau-quay-dau-giam-truoc-gio-g-opec-dau-dau-bai-toan-chia-han-ngach-20261128090753700.htm
+[2026-11-28 15:35:41] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/phap-luat/nguoi-dan-ong-say-xin-mang-dao-vao-truong-mam-non-de-doa-giao-vien-20261128084920244.htm
+[2026-11-28 15:35:42] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/thoi-su/hon-500-hoc-sinh-tphcm-tranh-tai-tim-hieu-luat-giao-thong-20261128092330929.htm
+[2026-11-28 15:35:42] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/thoi-su/tong-bi-thu-chu-tich-nuoc-to-lam-tiep-thu-tuong-lao-20261128092948104.htm
+[2026-11-28 15:35:43] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/kinh-doanh/truoc-de-xuat-thue-bo-sung-cua-my-doanh-nghiep-xuat-khau-can-lam-gi-20261127192640725.htm
+[2026-11-28 15:35:44] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/kinh-doanh/gia-vang-mieng-sjc-vang-nhan-tang-tro-lai-20261128062230566.htm
+[2026-11-28 15:35:44] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/thoi-su/viet-nam-va-lao-huong-toi-kim-ngach-thuong-mai-dat-10-ty-usd-20261128084602436.htm
+[2026-11-28 15:35:45] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/thoi-su/bo-chinh-tri-khong-de-phu-thuoc-nen-tang-cong-nghe-do-nuoc-ngoai-kiem-soat-20261127221109702.htm
+[2026-11-28 15:35:46] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/tam-diem/kinh-te-bac-va-mot-tuoi-gia-de-chiu-20261127221124531.htm
+[2026-11-28 15:35:47] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/the-gioi/tin-tac-xam-nhap-dien-toan-dam-may-cua-khong-quan-my-20261128083923984.htm
+[2026-11-28 15:35:47] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/lao-dong-viec-lam/co-hoi-viec-lam-o-tphcm-giua-dong-chuyen-dich-thi-truong-lao-dong-20261120104107673.htm
+[2026-11-28 15:35:48] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/kinh-doanh/hai-canh-mua-sam-trai-nguoc-trong-ngay-black-friday-o-ha-noi-20261128083620076.htm
+[2026-11-28 15:35:49] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/noi-vu/co-duoc-nhan-het-tro-cap-that-nghiep-roi-moi-huong-luong-huu-20261128083214271.htm
+[2026-11-28 15:35:49] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/noi-vu/loi-hen-uoc-dang-do-cua-thay-giao-de-lai-phan-trang-bang-den-ra-tran-20261127230027833.htm
+[2026-11-28 15:35:50] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/suc-khoe/tre-em-doi-mat-nguy-co-bi-xam-hai-tren-mang-lo-du-lieu-ca-nhan-20261127124643153.htm
+[2026-11-28 15:35:50] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/bat-dong-san/meo-trang-tri-noi-that-bep-hien-dai-bang-chau-thao-moc-tuoi-20261127094211112.htm
+[2026-11-28 15:35:51] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/the-gioi/cong-nuong-anh-kate-ke-ve-thoi-khac-u-toi-khi-chien-dau-voi-ung-thu-20261128080751448.htm
+[2026-11-28 15:35:52] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/dt360/quan-ca-phe-giang-sinh-phu-sac-tim-doc-la-giua-long-ha-noi-20261121182455624.htm
+[2026-11-28 15:35:52] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/phap-luat/bat-tam-giam-3-thanh-nien-nhieu-lan-xam-hai-be-gai-15-tuoi-20261128081209631.htm
+[2026-11-28 15:35:53] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/dt360/sac-thu-ruc-ro-niu-chan-du-khach-tai-nhat-ban-20261127142248431.htm
+[2026-11-28 15:35:53] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/dt360/anh-xay-ho-chua-nuoc-ty-usd-de-ung-pho-han-han-20261127151653552.htm
+[2026-11-28 15:35:54] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/ban-doc/nguoi-mua-dat-giay-to-viet-tay-co-co-hoi-duoc-cap-so-do-tu-172027-20261128075016499.htm
+[2026-11-28 15:35:54] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/du-lich/lang-tua-dang-nguoi-nam-nghi-cua-vi-vua-co-nhieu-con-nhat-lich-su-viet-nam-20261127164942474.htm
+[2026-11-28 15:35:55] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/dt360/thi-sinh-tphcm-quyet-tam-truoc-gio-tranh-tai-tim-hieu-luat-giao-thong-20261128080610721.htm
+[2026-11-28 15:35:55] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/thoi-su/ron-rang-khoi-tranh-cuoc-thi-tim-hieu-luat-giao-thong-o-tphcm-20261128080135021.htm
+[2026-11-28 15:35:56] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/the-gioi/nga-bien-che-tau-ngam-hat-nhan-dau-tien-trang-bi-ten-lua-zircon-20261128074315680.htm
+[2026-11-28 15:35:57] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/kinh-doanh/vietinbank-ipay-mobile-duoc-vinh-danh-ung-dung-ngan-hang-so-sang-tao-nhat-viet-nam-2026-20261127174712231.htm
+[2026-11-28 15:35:57] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/doi-song/chu-trau-bat-ngo-noi-tieng-vi-biet-quy-di-bang-dau-goi-theo-loi-chu-20261127105443160.htm
+[2026-11-28 15:35:58] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/phap-luat/giot-nuoc-mat-muon-mang-cua-bao-mau-hanh-ha-tre-nho-o-tphcm-20261126113917076.htm
+[2026-11-28 15:35:58] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/giao-duc/hoa-hau-thanh-thuy-tro-lai-truong-cu-chia-se-xuc-dong-ve-thoi-sinh-vien-20261127122522973.htm
+[2026-11-28 15:35:59] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/noi-vu/bo-noi-vu-huong-dan-moi-ve-cach-xep-luong-khi-duoc-tuyen-vao-cong-chuc-20261128071603411.htm
+[2026-11-28 15:36:00] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://dantri.com.vn/the-gioi/iran-tuyen-bo-bat-dau-chien-dich-pha-phong-toa-hang-hai-cua-my-20261128073922254.htm
+[2026-11-28 15:36:00] [INFO] [AINewsStudio.rss_parser]: Fetching RSS feed from: https://tuoitre.vn/rss/tin-moi-nhat.rss
+[2026-11-28 15:36:01] [INFO] [AINewsStudio.rss_parser]: Parsed 50 items from https://tuoitre.vn/rss/tin-moi-nhat.rss
+[2026-11-28 15:36:01] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://tuoitre.vn/da-nang-dua-san-vat-xu-quang-vao-khach-san-khu-nghi-duong-100261128123854898.htm
+[2026-11-28 15:36:02] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://tuoitre.vn/uc-xem-tphcm-la-cua-ngo-dua-thuc-pham-chat-luong-cao-vao-viet-nam-100261128142915765.htm
+[2026-11-28 15:36:03] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://tuoitre.vn/kham-pha-rung-che-co-thu-an-minh-giua-dai-ngan-quang-ninh-100261128134513126.htm
+[2026-11-28 15:36:04] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://tuoitre.vn/xa-binh-chanh-da-cap-doi-15490-so-nha-tiep-tuc-ra-soat-cap-bo-sung-100261128143924871.htm
+[2026-11-28 15:36:05] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://tuoitre.vn/trung-bo-mua-lon-toi-30-11-canh-bao-ngap-lut-dien-rong-dong-bang-ven-bien-tu-hue-den-khanh-hoa-100261123183618703.htm
+[2026-11-28 15:36:06] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://tuoitre.vn/tu-vu-bat-master-anh-duc-nhan-dien-dau-hieu-bat-thuong-o-cac-khoa-day-lam-giau-100261128145015405.htm
+[2026-11-28 15:36:06] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://tuoitre.vn/son-tung-m-tp-tung-teaser-mv-supercar-10-giay-dau-chi-de-xem-logo-100261128143954785.htm
+[2026-11-28 15:36:07] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://tuoitre.vn/thu-tuong-le-minh-hung-don-tong-thong-myanmar-va-thu-tuong-lao-campuchia-100261128140021448.htm
+[2026-11-28 15:36:08] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://tuoitre.vn/ingelvac-circoflex-dat-moc-5-ti-lieu-su-dung-tren-toan-cau-10026112813512516.htm
+[2026-11-28 15:36:09] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://tuoitre.vn/spx-express-dua-co-hoi-viec-lam-den-gan-hon-voi-nguoi-lao-dong-dia-phuong-100261128133135499.htm
+[2026-11-28 15:36:10] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://tuoitre.vn/phong-kham-tham-my-tam-an-medical-nhan-danh-hieu-thuong-hieu-xuat-sac-quoc-gia-100261126151128265.htm
+[2026-11-28 15:36:11] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://tuoitre.vn/nga-phat-hien-460-drone-huong-ve-matxcova-ukraine-noi-nga-phong-700-drone-vao-1-tinh-100261128144117348.htm
+[2026-11-28 15:36:11] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://tuoitre.vn/thuyen-truong-tau-khong-so-xuc-dong-trao-2-ky-vat-cho-nha-trung-bay-duong-ho-chi-minh-tren-bien-100261128132333229.htm
+[2026-11-28 15:36:12] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://tuoitre.vn/mot-benh-vien-cho-thue-mat-bang-kinh-doanh-tien-ti-nhung-chua-khai-thue-100261128140043245.htm
+[2026-11-28 15:36:13] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://tuoitre.vn/bat-nguoi-cha-mang-dao-de-doa-giao-vien-cua-con-khi-bi-nhac-dong-hoc-phi-10026112814011631.htm
+[2026-11-28 15:36:14] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://tuoitre.vn/lifebuoy-cung-cha-me-giup-con-ve-sinh-dung-cach-de-thoa-suc-kham-pha-10026112710581316.htm
+[2026-11-28 15:36:15] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://tuoitre.vn/di-doi-nguoi-dan-khu-vuc-sat-lo-chot-chan-cac-tuyen-deo-khanh-le-song-pha-khanh-son-100261128140738272.htm
+[2026-11-28 15:36:16] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://tuoitre.vn/cong-nuong-kate-middleton-tiep-them-hy-vong-cho-benh-nhan-ung-thu-100261128134507916.htm
+[2026-11-28 15:36:16] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://tuoitre.vn/nguoi-dan-lo-lang-vi-tru-tuabin-dien-gio-cach-nha-hon-100m-100261128132304816.htm
+[2026-11-28 15:36:17] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://tuoitre.vn/quang-hung-masterd-to-chuc-fancon-dau-tien-trong-su-nghiep-100261128121248419.htm
+[2026-11-28 15:36:18] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://tuoitre.vn/benh-vien-da-khoa-khu-vuc-hoc-mon-sap-co-thiet-bi-hang-ngan-ti-ket-noi-tram-y-te-cham-soc-nua-trieu-dan-100261128134757041.htm
+[2026-11-28 15:36:19] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://tuoitre.vn/mua-xoi-xa-lu-song-tra-cau-vuot-bao-dong-3-tran-qua-de-quan-dan-hop-suc-ung-pho-100261128124407077.htm
+[2026-11-28 15:36:20] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://tuoitre.vn/nhieu-truong-hoc-o-my-chan-tinh-nang-ai-cua-google-100261128133056351.htm
+[2026-11-28 15:36:21] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://tuoitre.vn/120-gian-hang-am-thuc-mua-sam-phuc-vu-nguoi-dan-tphcm-trong-9-ngay-100261128115258738.htm
+[2026-11-28 15:36:22] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://tuoitre.vn/gia-danh-cong-an-roi-dung-ai-chinh-anh-so-do-cua-nguoi-khac-de-lua-dao-100261128132447206.htm
+[2026-11-28 15:36:23] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://tuoitre.vn/nhung-ngoi-sao-khoa-hoc-the-gioi-se-xuat-hien-tai-tuan-le-vinfuture-2026-100261128084415805.htm
+[2026-11-28 15:36:23] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://tuoitre.vn/truong-dai-hoc-cuu-long-dao-tao-nhan-luc-y-te-cho-campuchia-100261128112758604.htm
+[2026-11-28 15:36:24] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://tuoitre.vn/o-to-dien-mini-cho-nguoi-khong-bang-lai-100261127161952864.htm
+[2026-11-28 15:36:25] [ERROR] [AINewsStudio.article_extractor]: Failed to download webpage https://tuoitre.vn/o-to-dien-mini-cho-nguoi-khong-bang-lai-100261127161952864.htm: peer closed connection without sending complete message body (incomplete chunked read)
+[2026-11-28 15:36:25] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://tuoitre.vn/nha-o-xa-hoi-da-co-so-do-co-duoc-tu-do-ban-lai-theo-co-che-thi-truong-sau-1-7-2027-100261128115436612.htm
+[2026-11-28 15:36:26] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://tuoitre.vn/giao-vien-thi-day-hoc-sinh-nhan-dien-ma-tuy-nguy-trang-trong-tra-sua-keo-100261128114549507.htm
+[2026-11-28 15:36:27] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://tuoitre.vn/hon-300-doi-hoc-sinh-sinh-vien-dua-tai-robocon-orc-khu-vuc-dbscl-100261128115927687.htm
+[2026-11-28 15:36:27] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://tuoitre.vn/van-hoa-soi-duong-cho-phat-trien-do-thi-100261127145533851.htm
+[2026-11-28 15:36:28] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://tuoitre.vn/quan-tri-chung-cu-ky-cuoi-can-minh-bach-hoa-quyen-va-tien-100261122210743642.htm
+[2026-11-28 15:36:29] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://tuoitre.vn/dam-da-mi-quang-ca-leo-an-mot-to-roi-lai-muon-them-to-nua-100261128115614608.htm
+[2026-11-28 15:36:30] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://tuoitre.vn/dung-do-avengers-dao-dien-dune-3-mong-cac-vi-than-dien-anh-phu-ho-100261128122310258.htm
+[2026-11-28 15:36:31] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://tuoitre.vn/nhom-nghi-si-nga-de-xuat-phat-tu-nguoi-chia-se-thong-tin-ve-cac-cuoc-tan-cong-cua-ukraine-10026112808285181.htm
+[2026-11-28 15:36:32] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://tuoitre.vn/con-chim-vinh-long-diem-den-du-lich-nong-thon-tot-nhat-viet-nam-nam-2026-100261128103802889.htm
+[2026-11-28 15:36:32] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://tuoitre.vn/su-nghiep-chung-lai-co-khi-nao-ban-nham-lan-giua-ban-ron-va-tao-ra-gia-tri-100261128110223155.htm
+[2026-11-28 15:36:33] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://tuoitre.vn/mua-lon-khien-nhieu-tuyen-duong-o-trung-tam-phu-yen-cu-ngap-sau-100261128120237842.htm
+[2026-11-28 15:36:34] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://tuoitre.vn/khoi-to-giam-doc-cong-ty-tnhh-quan-trac-moi-truong-abs-100261127224854433.htm
+[2026-11-28 15:36:35] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://tuoitre.vn/chu-tich-quoc-vu-trieu-tien-kim-jong-un-sap-tham-trung-quoc-100261128114841192.htm
+[2026-11-28 15:36:36] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://tuoitre.vn/truoc-master-anh-duc-loat-chuyen-gia-day-lam-giau-kiem-tien-tren-mang-vuong-vong-lao-ly-100261128114135959.htm
+[2026-11-28 15:36:37] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://tuoitre.vn/hoat-hinh-hexed-canh-bac-lon-cua-disney-100261127231236842.htm
+[2026-11-28 15:36:38] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://tuoitre.vn/saigon-coop-ket-noi-tieu-thu-230-tan-trai-cay-dac-san-luc-ngan-100261128115633071.htm
+[2026-11-28 15:36:39] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://tuoitre.vn/27-truong-hop-xay-nha-o-cong-trinh-trai-phep-tai-xa-my-huong-can-tho-se-bi-xu-ly-nghiem-100261127194930282.htm
+[2026-11-28 15:36:39] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://tuoitre.vn/nguoi-dan-tphcm-thich-thu-khi-tan-mat-xem-du-an-ngan-trieu-10000-ti-van-hanh-100261127195919071.htm
+[2026-11-28 15:36:40] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://tuoitre.vn/tphcm-mo-rong-dien-mien-giay-phep-xay-dung-nha-o-rieng-le-ra-sao-100261128085557256.htm
+[2026-11-28 15:36:41] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://tuoitre.vn/mua-lon-nhieu-tuyen-duong-o-nha-trang-ngap-sau-nuoc-cong-tran-len-mat-duong-100261128114706666.htm
+[2026-11-28 15:36:42] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://tuoitre.vn/ba-xu-huong-ai-tai-noi-lam-viec-dang-chu-y-trong-nam-2027-100261128103448701.htm
+[2026-11-28 15:36:43] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://tuoitre.vn/am-thuc-viet-nam-la-1-trong-10-diem-den-ngon-lanh-nhat-the-gioi-100261128115554939.htm
+[2026-11-28 15:36:44] [INFO] [AINewsStudio.rss_parser]: Fetching RSS feed from: https://thanhnien.vn/rss/home.rss
+[2026-11-28 15:36:45] [INFO] [AINewsStudio.rss_parser]: Parsed 60 items from https://thanhnien.vn/rss/home.rss
+[2026-11-28 15:36:45] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://thanhnien.vn/ket-noi-y-khoa-viet-nhat-nang-tam-phau-thuat-robot-trong-linh-vuc-tiet-nieu-185261128122144077.htm
+[2026-11-28 15:36:46] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://thanhnien.vn/gia-ram-ddr4-bat-ngo-giam-sau-mot-nam-tang-phi-ma-185261128104609209.htm
+[2026-11-28 15:36:47] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://thanhnien.vn/viet-nam-campuchia-phan-dau-som-dua-kim-ngach-thuong-mai-dat-20-ti-usd-185261128150526291.htm
+[2026-11-28 15:36:47] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://thanhnien.vn/toyota-innova-cross-thay-dien-mao-co-the-ve-viet-nam-thoi-gian-toi-185261128115705433.htm
+[2026-11-28 15:36:48] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://thanhnien.vn/ford-transit-limousine-hang-doc-ma-vang-gia-155-ti-tai-viet-nam-co-gi-185261128104958287.htm
+[2026-11-28 15:36:49] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://thanhnien.vn/de-nghi-6-tinh-chu-dong-ung-pho-mua-lon-di-doi-dan-khoi-vung-nguy-hiem-185261128150446193.htm
+[2026-11-28 15:36:50] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://thanhnien.vn/can-ho-duoc-cho-thue-luu-tru-nguoi-cuoi-ke-khoc-185261127155647917.htm
+[2026-11-28 15:36:51] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://thanhnien.vn/huawei-bat-ngo-thiet-ke-chip-nho-co-the-vuot-mat-samsung-185261128101102133.htm
+[2026-11-28 15:36:52] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://thanhnien.vn/khai-giang-lop-y-khoa-trinh-do-dh-cho-106-sinh-vien-nuoc-ngoai-185261128135822787.htm
+[2026-11-28 15:36:52] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://thanhnien.vn/chua-co-galaxy-s27-tin-don-galaxy-s28-da-xuat-hien-185261128130633214.htm
+[2026-11-28 15:36:53] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://thanhnien.vn/tho-dia-phu-quoc-mach-nuoc-du-lich-vua-vui-vua-tiet-kiem-giua-mua-cao-diem-185261128144312755.htm
+[2026-11-28 15:36:54] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://thanhnien.vn/thoi-quen-nay-co-the-am-tham-gay-hai-than-185261128105150684.htm
+[2026-11-28 15:36:55] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://thanhnien.vn/chu-nhan-nobel-moi-truong-va-cha-de-nganh-he-vi-sinh-vat-sap-den-viet-nam-185261128142120735.htm
+[2026-11-28 15:36:56] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://thanhnien.vn/chu-tich-cap-xa-o-ninh-binh-chiu-trach-nhiem-neu-de-vi-pham-de-dieu-keo-dai-1852611281411165.htm
+[2026-11-28 15:36:56] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://thanhnien.vn/thu-tuong-le-minh-hung-don-cac-truong-doan-tham-du-hoi-nghi-clmv-12-185261128140602017.htm
+[2026-11-28 15:36:57] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://thanhnien.vn/phat-trien-du-lich-gan-voi-duong-sinh-phuc-hoi-bang-y-hoc-co-truyen-18526112719185502.htm
+[2026-11-28 15:36:58] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://thanhnien.vn/gia-han-thoi-gian-tham-gia-de-lan-toa-song-ruc-ro-voi-techcombank-oneu-185261128143911634.htm
+[2026-11-28 15:36:59] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://thanhnien.vn/hon-2300-nguoi-cung-robot-chua-chay-tham-gia-dien-tap-quy-mo-lon-185261128135009793.htm
+[2026-11-28 15:37:00] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://thanhnien.vn/dung-de-u17-viet-nam-choi-voi-giua-giac-mo-world-cup-185261128125144822.htm
+[2026-11-28 15:37:01] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://thanhnien.vn/vi-sao-nguoi-nuoc-ngoai-chon-viet-nam-la-nha-185261128141336165.htm
+[2026-11-28 15:37:01] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://thanhnien.vn/ky-la-chu-trau-quang-tri-biet-quy-goi-cui-dau-chu-bao-gi-lam-nay-185261128121444816.htm
+[2026-11-28 15:37:02] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://thanhnien.vn/can-canh-khu-dat-thuoc-15-thua-dat-o-ho-song-ray-dang-bi-thanh-tra-185261128130616553.htm
+[2026-11-28 15:37:03] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://thanhnien.vn/mua-lon-dat-da-tran-xuong-mep-cao-toc-gay-ngap-nhieu-tuyen-duong-o-dak-lak-185261128132328845.htm
+[2026-11-28 15:37:04] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://thanhnien.vn/thoi-trang-tre/ton-dang-can-doi-va-gon-gang-voi-quan-jeans-185261127164040459.htm
+[2026-11-28 15:37:05] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://thanhnien.vn/hai-ngay-4-dam-cuoi-nhieu-nguoi-do-khoc-do-cuoi-di-an-cuoi-nhu-chay-show-185261128134650676.htm
+[2026-11-28 15:37:06] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://thanhnien.vn/thanh-hoa-moi-cong-chuc-phuong-hac-thanh-phuc-vu-2233-nguoi-dan-185261128122324866.htm
+[2026-11-28 15:37:06] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://thanhnien.vn/3-nguoi-o-gia-lai-tu-vong-do-benh-dai-trong-10-ngay-185261128113955449.htm
+[2026-11-28 15:37:07] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://thanhnien.vn/nguoi-tinh-vinh-cuu-cua-the-gioi-monica-bellucci-ra-sao-o-tuoi-62-185261128122225382.htm
+[2026-11-28 15:37:08] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://thanhnien.vn/cong-an-an-giang-khoi-to-bi-can-ban-hon-4000-tan-xa-ban-gay-o-nhiem-185261128122129287.htm
+[2026-11-28 15:37:09] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://thanhnien.vn/vi-sao-nhieu-sinh-vien-chap-nhan-chi-tien-trieu-chup-anh-pre-graduation-185261128095915683.htm
+[2026-11-28 15:37:10] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://thanhnien.vn/com-nieu-thien-ly-ton-vinh-bua-com-gia-dinh-viet-bieu-tuong-am-thuc-quoc-gia-185261128133907428.htm
+[2026-11-28 15:37:10] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://thanhnien.vn/mua-nhu-trut-nuoc-o-phia-bac-khanh-hoa-nhieu-noi-ngap-cuc-bo-chia-cat-185261128123233916.htm
+[2026-11-28 15:37:11] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://thanhnien.vn/ca-si-duyen-quynh-tiet-lo-ve-nguoi-on-trong-su-nghiep-185261128104253677.htm
+[2026-11-28 15:37:12] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://thanhnien.vn/giam-doc-benh-vien-phan-anh-kho-khan-bo-y-te-giao-nhiem-vu-thao-go-ngay-185261128105623684.htm
+[2026-11-28 15:37:13] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://thanhnien.vn/mua-lu-lam-ngap-1691-nha-dan-nhieu-noi-o-quang-ngai-sat-lo-nghiem-trong-185261128123008831.htm
+[2026-11-28 15:37:14] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://thanhnien.vn/mat-tran-to-quoc-viet-nam-tri-an-cong-hien-cua-truong-lao-hoa-thuong-thich-duc-nghiep-185261128123627437.htm
+[2026-11-28 15:37:15] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://thanhnien.vn/mua-lon-keo-dai-nhieu-tuyen-duong-o-pho-bien-nha-trang-ngap-cuc-bo-185261128120212228.htm
+[2026-11-28 15:37:15] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://thanhnien.vn/vien-pso-mang-nghien-cuu-quan-tri-den-singapore-185261128123716775.htm
+[2026-11-28 15:37:16] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://thanhnien.vn/chu-bao-quy-thi-quy-bao-dung-thi-dung-con-trau-o-quang-tri-con-biet-lam-gi-185261128093320194.htm
+[2026-11-28 15:37:17] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://thanhnien.vn/khoi-to-nguoi-dan-ong-cam-dao-den-truong-mam-non-de-doa-hieu-truong-185261128115156782.htm
+[2026-11-28 15:37:18] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://thanhnien.vn/tu-112-moi-vao-cong-chuc-co-the-duoc-huong-luong-ngay-tu-bac-3-185261128114350796.htm
+[2026-11-28 15:37:18] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://thanhnien.vn/bo-chu-ngoc-nguyen-luc-vo-oa-khi-con-trai-ghi-ban-cho-u17-viet-nam-tai-world-cup-185261128113845303.htm
+[2026-11-28 15:37:19] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://thanhnien.vn/tphcm-chot-thoi-han-ho-tro-nguoi-hoat-dong-khong-chuyen-trach-nghi-viec-185261128102613675.htm
+[2026-11-28 15:37:20] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://thanhnien.vn/cuc-an-ninh-mang-dua-ra-khuyen-cao-sau-khi-master-anh-duc-bi-bat-185261128113824258.htm
+[2026-11-28 15:37:21] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://thanhnien.vn/chuyen-dong-12h-thuoc-kich-duc-vo-tu-ke-lieu-o-tphcm-chuyen-nguoi-thay-giao-chien-dau-voi-ung-thu-185261128111558968.htm
+[2026-11-28 15:37:22] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://thanhnien.vn/truong-dh-tay-do-dang-cai-cuoc-thi-robocon-orc-khu-vuc-dbscl-nam-2026-185261128105433715.htm
+[2026-11-28 15:37:22] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://thanhnien.vn/thoi-trang-tre/chan-vay-dai-hoa-tiet-tro-lai-dep-tu-duong-pho-den-dem-tiec-185261125151504568.htm
+[2026-11-28 15:37:23] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://thanhnien.vn/sunshine-edu-duoc-vinh-danh-top-10-trung-tam-anh-ngu-xuat-sac-2026-18526112811591541.htm
+[2026-11-28 15:37:24] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://thanhnien.vn/bo-xay-dung-thong-nhat-chuyen-hoat-dong-cua-ga-ha-noi-ga-giap-bat-ve-ga-phu-xuyen-185261128112403136.htm
+[2026-11-28 15:37:25] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://thanhnien.vn/cac-quan-chuc-noi-cac-my-lam-hang-xom-trong-khu-quan-su-18526112810364966.htm
+[2026-11-28 15:37:26] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://thanhnien.vn/hai-may-bay-cho-khach-va-cham-tren-san-bay-my-185261128110043368.htm
+[2026-11-28 15:37:27] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://thanhnien.vn/an-bun-bung-ha-noi-o-tphcm-chon-bung-lua-bung-noc-hay-bung-cuc-185261103162623992.htm
+[2026-11-28 15:37:28] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://thanhnien.vn/da-xin-mau-tham-nam-dai-dang-serum-lumedera-brightening-glow-serum-co-dang-dau-tu-185261128112733707.htm
+[2026-11-28 15:37:29] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://thanhnien.vn/hoi-dong-chung-minh-hoi-dong-tri-su-ghpgvn-vieng-truong-lao-hoa-thuong-thich-duc-nghiep-185261128110238795.htm
+[2026-11-28 15:37:30] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://thanhnien.vn/highlight-u17-romania-3-1-u17-cameroon-man-so-tai-hap-dan-voi-4-ban-thang-185261128112039365.htm
+[2026-11-28 15:37:31] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://thanhnien.vn/highlight-u17-venezuela-0-0-u17-mexico-bat-phan-thang-bai-trong-man-so-tai-cuoi-vong-bang-18526112811182125.htm
+[2026-11-28 15:37:31] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://thanhnien.vn/highlight-u17-montenegro-0-1-u17-chile-dai-dien-nam-my-gianh-chien-thang-quy-gia-185261128111713996.htm
+[2026-11-28 15:37:32] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://thanhnien.vn/dung-retinol-mai-ma-da-chua-dep-len-vi-ban-bo-qua-3-kem-retinol-duoi-day-185261128112029224.htm
+[2026-11-28 15:37:33] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://thanhnien.vn/highlight-u17-algeria-1-0-u17-ch-dominica-ban-thang-duy-nhat-dinh-doat-tran-dau-185261128111254059.htm
+[2026-11-28 15:37:34] [INFO] [AINewsStudio.article_extractor]: Extracting article: https://thanhnien.vn/highlight-u17-cong-hoa-ireland-3-1-u17-tanzania-chien-thang-an-tuong-cua-dai-dien-chau-au-185261128111105475.htm
+[2026-11-28 15:37:35] [INFO] [AINewsStudio.rss_parser]: Fetching RSS feed from: https://laodong.vn/rss/home.rss
+[2026-11-28 15:37:35] [INFO] [AINewsStudio.edge_tts]: Synthesizing 82 chars with Edge-TTS voice 'vi-VN-HoaiMyNeural'...
+[2026-11-28 15:37:35] [INFO] [AINewsStudio.rss_parser]: Parsed 0 items from https://laodong.vn/rss/home.rss
+[2026-11-28 15:37:37] [INFO] [AINewsStudio.task_manager]: Task [cd41e7f3-b460-435d-8226-b2320d810a24] completed successfully.
+[2026-11-28 15:37:40] [INFO] [AINewsStudio.tts_manager]: Synthesized new audio: preview_d80466b7ffb4.mp3 (5.81s)
+[2026-11-28 15:37:47] [INFO] [AINewsStudio.tts_manager]: Using cached audio: preview_d80466b7ffb4.mp3 (5.81s)
+[2026-11-28 15:37:56] [INFO] [AINewsStudio.vieneu_tts]: Initializing VieNeu-TTS in mode 'v3turbo'...
+[2026-11-28 15:38:20] [INFO] [AINewsStudio.vieneu_tts]: Synthesizing with VieNeu-TTS (voice='Mai Anh', mode='v3turbo')...
+[2026-11-28 15:38:27] [INFO] [AINewsStudio.tts_manager]: Synthesized new audio: preview_7e7c35ed2a0c.wav (5.52s)
+[2026-11-28 15:41:37] [INFO] [AINewsStudio.database]: Initializing database schema...
+[2026-11-28 15:41:38] [INFO] [AINewsStudio.tts_manager]: Using cached audio: test_voice_1b2716204abf.mp3 (3.60s)
+[2026-11-28 15:41:50] [INFO] [AINewsStudio.task_manager]: Starting task [82a2ab97-0f46-4e08-a0e0-b114aa9f5332]
+[2026-11-28 15:41:51] [INFO] [AINewsStudio.task_manager]: Task [82a2ab97-0f46-4e08-a0e0-b114aa9f5332] completed successfully.
+[2026-11-28 15:42:15] [INFO] [AINewsStudio.task_manager]: Starting task [377c74be-bce0-402e-aaea-0ccf1d098b05]
+[2026-11-28 15:42:15] [INFO] [AINewsStudio.task_manager]: Task [377c74be-bce0-402e-aaea-0ccf1d098b05] completed successfully.
+[2026-11-28 15:42:18] [INFO] [AINewsStudio.task_manager]: Starting task [978bc54a-e200-42c6-906f-4acaea1ed77c]
+[2026-11-28 15:42:18] [INFO] [AINewsStudio.task_manager]: Task [978bc54a-e200-42c6-906f-4acaea1ed77c] completed successfully.
+[2026-11-28 15:42:47] [INFO] [AINewsStudio.main]: Application closed cleanly.
